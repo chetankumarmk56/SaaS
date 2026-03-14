@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Backend cache
+backend/.pytest_cache
+backend/.ruff_cache
+
+# Node
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# Mac
+.DS_Store
+
+# Docker
+*.db

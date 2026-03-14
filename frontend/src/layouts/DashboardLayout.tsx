@@ -22,9 +22,9 @@ export const DashboardLayout = () => {
                 <Link to="/" className="text-xl font-bold text-primary-600">SaaS Starter</Link>
               </div>
               <nav className="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
-                <Link to="/dashboard" className="border-primary-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                  Dashboard
-                </Link>
+                <Link to="/dashboard" className="border-primary-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Dashboard</Link>
+                <Link to="/subscriptions" className="text-gray-500 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">Subscriptions</Link>
+                <Link to="/add-subscription" className="text-gray-500 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">Add Subscription</Link>
               </nav>
             </div>
             <div className="hidden sm:ml-6 sm:flex sm:items-center space-x-4">

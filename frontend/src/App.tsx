@@ -7,6 +7,8 @@ import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { Dashboard } from './pages/Dashboard';
 import { Profile } from './pages/Profile';
+import { Subscriptions } from './pages/Subscriptions';
+import { AddSubscription } from './pages/AddSubscription';
 import { NotFound } from './pages/NotFound';
 
 // Layouts and Auth
@@ -27,6 +29,8 @@ function App() {
         {/* Protected Routes inside Dashboard Layout */}
         <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/subscriptions" element={<Subscriptions />} />
+          <Route path="/add-subscription" element={<AddSubscription />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
 
