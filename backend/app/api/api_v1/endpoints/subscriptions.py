@@ -165,3 +165,70 @@ async def upcoming_renewals(
 
     return upcoming_list
 
+@router.get("/advisor")
+async def subscription_advisor(
+    db: AsyncSession = Depends(deps.get_db),
+    current_user = Depends(deps.get_current_active_user),
+) -> Any:
+    result = await db.execute(select(SubscriptionModel).where(SubscriptionModel.user_id == current_user.id))
+    subscriptions = result.scalars().all() or []
+
+    monthly_cost = 0.0
+    yearly_cost = 0.0
+    category_spend: dict[str, float] = {}
+    most_expensive_tool = None
+    highest_price = 0.0
+
+    for sub in subscriptions:
+        price = sub.price or 0
+        cycle = (sub.billing_cycle or "").lower()
+        if cycle == "monthly":
+            monthly_cost += price
+            yearly_cost += price * 12
+        elif cycle == "yearly":
+            monthly_cost += price / 12
+            yearly_cost += price
+        else:
+            monthly_cost += price
+            yearly_cost += price * 12
+
+        if sub.category:
+            category_spend[sub.category] = category_spend.get(sub.category, 0) + price
+        else:
+            category_spend["Uncategorized"] = category_spend.get("Uncategorized", 0) + price
+
+        if price > highest_price:
+            highest_price = price
+            most_expensive_tool = sub.tool_name
+
+    top_category = None
+    if category_spend:
+        top_category = max(category_spend.items(), key=lambda x: x[1])[0]
+
+    recommendations = []
+    if monthly_cost > 100:
+        recommendations.append("Your monthly SaaS spending is high; review expensive subscriptions.")
+    if top_category:
+        recommendations.append(f"{top_category} tools are your biggest spending category.")
+    if most_expensive_tool:
+        recommendations.append(f"{most_expensive_tool} is your most expensive subscription.")
+    if yearly_cost > 1000:
+        recommendations.append("Your yearly SaaS cost exceeds $1000. Consider reviewing unused tools.")
+
+    # Consolidation suggestion for categories with >3 subscriptions
+    category_count: dict[str, int] = {}
+    for sub in subscriptions:
+        cat = sub.category or "Uncategorized"
+        category_count[cat] = category_count.get(cat, 0) + 1
+    for cat, count in category_count.items():
+        if count > 3:
+            recommendations.append(f"You have {count} tools in {cat}; consider consolidating subscriptions.")
+
+    return {
+        "monthly_cost": round(monthly_cost, 2),
+        "yearly_cost": round(yearly_cost, 2),
+        "top_category": top_category,
+        "most_expensive_tool": most_expensive_tool,
+        "recommendations": recommendations,
+    }
+

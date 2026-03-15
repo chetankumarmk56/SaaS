@@ -1,93 +1,44 @@
-
 import { Link } from 'react-router-dom';
-import { Layers, Zap, Shield, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import Hero3DScene from '../components/Hero3DScene';
+
+const features = [
+  { emoji: '⚡', title: 'Instant Tracking', desc: 'See subscriptions and recurring costs in seconds.' },
+  { emoji: '📈', title: 'Growth Insights', desc: 'Revenue, churn, and trend analytics for your team.' },
+  { emoji: '🔒', title: 'Secure Access', desc: 'JWT login, strong passwords, and protected endpoints.' },
+];
 
 export const Landing = () => {
   return (
-    <div className="bg-white">
-      {/* Hero section */}
-      <div className="relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
-            <main className="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
-              <div className="sm:text-center lg:text-left">
-                <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl text-balance">
-                  <span className="block xl:inline">The modern foundation for</span>{' '}
-                  <span className="block text-primary-600 xl:inline">your next big idea</span>
-                </h1>
-                <p className="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-                  Production-ready SaaS starter kit built with React, FastAPI, PostgreSQL, and Tailwind CSS.
-                  Launch faster and focus on what matters.
-                </p>
-                <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
-                  <div className="rounded-md shadow">
-                    <Link
-                      to="/signup"
-                      className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 md:py-4 md:text-lg transition-colors"
-                    >
-                      Get started <ArrowRight className="ml-2 h-5 w-5" />
-                    </Link>
-                  </div>
-                  <div className="mt-3 sm:mt-0 sm:ml-3">
-                    <Link
-                      to="/login"
-                      className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-primary-700 bg-primary-100 hover:bg-primary-200 md:py-4 md:text-lg transition-colors"
-                    >
-                      Sign In
-                    </Link>
-                  </div>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-700 via-purple-700 to-pink-600 text-white overflow-hidden">
+      <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" />
+      <div className="relative z-10 px-4 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+              <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-xs uppercase tracking-wider text-indigo-100 mb-4">Premium SaaS Insights</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">Control your SaaS budget with confidence.</h1>
+              <p className="mt-5 text-base sm:text-lg text-indigo-100 max-w-2xl">Track recurring subscriptions, predict renewals, and optimize spend with modern analytics.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/signup" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold shadow-md hover:bg-indigo-100 transition">Start Free</Link>
+                <Link to="/login" className="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-white/30 text-white hover:bg-white/20 transition">Login</Link>
+              </div>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="h-[420px] rounded-3xl overflow-hidden border border-white/20 bg-white/10 shadow-2xl backdrop-blur-md hidden md:block">
+              <Hero3DScene />
+            </motion.div>
+          </div>
+
+          <div className="mt-14 bg-white/10 border border-white/20 rounded-3xl p-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {features.map((feature) => (
+                <div key={feature.title} className="rounded-2xl p-4 bg-white/5 border border-white/10">
+                  <div className="text-2xl">{feature.emoji}</div>
+                  <h3 className="mt-2 text-lg font-semibold text-white">{feature.title}</h3>
+                  <p className="mt-1 text-indigo-100 text-sm">{feature.desc}</p>
                 </div>
-              </div>
-            </main>
-          </div>
-        </div>
-        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-          <div className="h-56 w-full bg-gradient-to-br from-primary-400 to-primary-600 sm:h-72 md:h-96 lg:w-full lg:h-full flex items-center justify-center">
-            {/* Abstract geometric shape as placeholder */}
-            <Layers className="h-48 w-48 text-white opacity-25" />
-          </div>
-        </div>
-      </div>
-
-      {/* Feature section */}
-      <div className="py-12 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:text-center">
-            <h2 className="text-base text-primary-600 font-semibold tracking-wide uppercase">Features</h2>
-            <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              Everything you need
-            </p>
-            <p className="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
-              A comprehensive stack that scales with your application.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <dl className="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10">
-              <div className="relative">
-                <dt>
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-primary-500 text-white shadow-lg">
-                    <Zap className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium text-gray-900">Lightning Fast</p>
-                </dt>
-                <dd className="mt-2 ml-16 text-base text-gray-500">
-                  Powered by Vite and FastAPI for incredibly fast load times and API responses.
-                </dd>
-              </div>
-
-              <div className="relative">
-                <dt>
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-primary-500 text-white shadow-lg">
-                    <Shield className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium text-gray-900">Secure by Default</p>
-                </dt>
-                <dd className="mt-2 ml-16 text-base text-gray-500">
-                  Built-in JWT authentication, secure password hashing, and protected API routes.
-                </dd>
-              </div>
-            </dl>
+              ))}
+            </div>
           </div>
         </div>
       </div>

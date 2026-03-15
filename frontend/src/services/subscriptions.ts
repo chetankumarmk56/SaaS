@@ -39,6 +39,14 @@ export interface UpcomingRenewal {
   renewal_date: string;
 }
 
+export interface SubscriptionAdvisor {
+  monthly_cost: number;
+  yearly_cost: number;
+  top_category: string | null;
+  most_expensive_tool: string | null;
+  recommendations: string[];
+}
+
 export const subscriptionService = {
   list: async () => {
     const response = await apiClient.get<Subscription[]>('/subscriptions');
@@ -61,6 +69,14 @@ export const subscriptionService = {
   },
   upcomingRenewals: async () => {
     const response = await apiClient.get<UpcomingRenewal[]>('/subscriptions/upcoming-renewals');
+    return response.data;
+  },
+  advisor: async () => {
+    const response = await apiClient.get<SubscriptionAdvisor>('/subscriptions/advisor');
+    return response.data;
+  },
+  spendingTrend: async () => {
+    const response = await apiClient.get<{ month: string; cost: number }[]>('/analytics/spending-trend');
     return response.data;
   },
 };

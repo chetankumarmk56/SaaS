@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { subscriptionService } from '../services/subscriptions';
 import type { Subscription } from '../services/subscriptions';
@@ -76,20 +77,28 @@ export const Subscriptions = () => {
                   </tr>
                 ) : (
                   subscriptions.map((subscription) => (
-                    <tr key={subscription.id}>
-                      <td className="px-4 py-3 text-sm text-gray-700">{subscription.tool_name}</td>
-                      <td className="px-4 py-3 text-sm text-gray-700">${subscription.price.toFixed(2)}</td>
-                      <td className="px-4 py-3 text-sm text-gray-700">{subscription.billing_cycle}</td>
-                      <td className="px-4 py-3 text-sm text-gray-700">{subscription.category || 'N/A'}</td>
+                    <motion.tr
+                      key={subscription.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="hover:bg-gray-50 dark:hover:bg-slate-800"
+                    >
+                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-slate-200">{subscription.tool_name}</td>
+                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-slate-200">${subscription.price.toFixed(2)}</td>
+                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-slate-200">{subscription.billing_cycle}</td>
+                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-slate-200">{subscription.category || 'N/A'}</td>
                       <td className="px-4 py-3 text-sm text-center">
-                        <button
+                        <motion.button
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.98 }}
                           onClick={() => handleDelete(subscription.id)}
                           className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition"
                         >
                           Delete
-                        </button>
+                        </motion.button>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))
                 )}
               </tbody>
